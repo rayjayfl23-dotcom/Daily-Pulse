@@ -1,0 +1,183 @@
+.sheet {
+  height: auto;
+  max-height: 88vh;
+  /* Inside a sized container (the App Store screenshot frame) this is the container's height; otherwise the viewport's. */
+  max-height: 88cqh;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  border-top: 1px solid var(--border);
+  background:
+    radial-gradient(120% 60% at 100% 0%, var(--ai-tint), transparent 60%),
+    var(--popup);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.inner {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--spacing-6) var(--spacing-4) var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--ai-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge svg {
+  color: var(--ai-1);
+}
+
+.title {
+  margin: 0;
+  padding-right: var(--spacing-8);
+  font-family: var(--font-family-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.source {
+  margin: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-3);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.why {
+  padding: var(--spacing-3);
+  border-radius: var(--radius);
+  background: var(--ai-tint);
+  border-left: 2px solid var(--ai-2);
+}
+
+.blockLabel {
+  margin: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gist {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.points li::marker {
+  color: var(--ai-2);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+
+.readButton {
+  margin-top: var(--spacing-4);
+  width: 100%;
+}
+
+.thinking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.thinkingLabel {
+  margin: 0 0 var(--spacing-1);
+  font-family: var(--font-family-monospace);
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  animation: pulseText 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseText {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skLine {
+  height: 14px;
+}
+
+.skShort {
+  height: 14px;
+  width: 60%;
+}
+
+.skBlock {
+  height: 64px;
+  margin-top: var(--spacing-2);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+
+.error p {
+  margin: 0;
+}

@@ -1,0 +1,383 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+}
+
+/* Data cards: plain glass. The AI card wears the pulse gradient edge. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
+}
+
+.aiCard {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(115deg, color-mix(in srgb, var(--ai-1) 60%, transparent), color-mix(in srgb, var(--ai-3) 45%, transparent)) border-box;
+  box-shadow: var(--ai-glow);
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.title svg {
+  color: var(--muted-foreground);
+}
+
+.aiCard .title svg {
+  color: var(--ai-1);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted-foreground);
+}
+
+.dotOpen {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.aiChip {
+  font-family: var(--font-family-monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--ai-tint);
+  border-radius: var(--radius-full);
+  padding: 3px 8px;
+}
+
+.up {
+  color: var(--success);
+}
+
+.down {
+  color: var(--error);
+}
+
+.flat {
+  color: var(--muted-foreground);
+}
+
+/* Tiles (indices, rates, housing) */
+.indexGrid,
+.statGrid,
+.housingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.tileLabel {
+  font-family: var(--font-family-monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.indexPrice,
+.statValue {
+  font-family: var(--font-family-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.change {
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sparkline {
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.statSub {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.statMeta {
+  margin-top: 1px;
+  font-family: var(--font-family-monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cardNote {
+  margin: var(--spacing-3) 0 0;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+/* Why stocks moved */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group + .group {
+  margin-top: var(--spacing-4);
+}
+
+.groupLabel {
+  margin: 0 0 2px;
+  font-family: var(--font-family-monospace);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.factor {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding: 5px 0;
+}
+
+.factorIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.factorText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.mover {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--spacing-2) 0;
+  border-top: 1px solid var(--border);
+}
+
+.mover:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.moverHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-width: 0;
+}
+
+.ticker {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--muted);
+}
+
+.moverName {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moverPrice {
+  flex-shrink: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.68rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.reason {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
+}
+
+.reasonMuted {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.source {
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.source:hover {
+  color: var(--accent);
+}
+
+/* States */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.thinking {
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.skLine {
+  height: 14px;
+}
+
+.skShort {
+  height: 14px;
+  width: 60%;
+}
+
+.skTile {
+  height: 96px;
+  border-radius: var(--radius);
+}
+
+.inlineError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.fine {
+  margin: 0;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+@container (min-width: 560px) {
+  .indexGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .statGrid,
+  .housingGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+}

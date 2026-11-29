@@ -1,0 +1,81 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--ai-1) 45%, var(--border));
+  background: var(--ai-tint);
+  color: var(--foreground);
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--animation-duration-fast) ease,
+    transform var(--animation-duration-fast) ease;
+}
+
+.button svg {
+  color: var(--ai-1);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.playing {
+  background: var(--ai-gradient);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--ai-glow);
+}
+
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.bars span {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: eq 900ms ease-in-out infinite;
+}
+
+.bars span:nth-child(2) {
+  animation-delay: -300ms;
+}
+
+.bars span:nth-child(3) {
+  animation-delay: -600ms;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars span {
+    animation: none;
+    height: 8px;
+  }
+}

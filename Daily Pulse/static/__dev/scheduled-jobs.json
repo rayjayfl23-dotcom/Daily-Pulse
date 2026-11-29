@@ -1,0 +1,12 @@
+{
+  "pushDispatch": {
+    "enabled": true,
+    "schedule": "3 * * * *",
+    "timezone": "UTC"
+  },
+  "breakingDispatch": {
+    "enabled": true,
+    "schedule": "7,22,37,52 * * * *",
+    "timezone": "UTC"
+  }
+}

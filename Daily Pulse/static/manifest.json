@@ -1,0 +1,18 @@
+{
+  "name": "Daily Pulse",
+  "short_name": "Daily Pulse",
+  "description": "AI-curated news: briefings, answers with sources and one-tap story explainers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07080f",
+  "theme_color": "#07080f",
+  "icons": [
+    {
+      "src": "/_cdn/static/730ae45d-2ba1-4781-a476-62b1ea348914.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

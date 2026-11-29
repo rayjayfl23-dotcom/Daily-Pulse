@@ -1,0 +1,204 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+
+/* Light: "daylight lab" */
+:root {
+  --background: #f4f4f9;
+  --foreground: #0f1020;
+
+  --surface: #ebebf4;
+  --surface-foreground: #0f1020;
+  --sidebar: #ebebf4;
+  --sidebar-foreground: #0f1020;
+  --card: #fbfbfe;
+  --card-foreground: #0f1020;
+  --popup: #ffffff;
+  --popup-foreground: #0f1020;
+
+  --primary: #5a48f5;
+  --primary-foreground: #ffffff;
+  --secondary: #e7e6f2;
+  --secondary-foreground: #0f1020;
+  --accent: #5a48f5;
+  --accent-foreground: #ffffff;
+  --muted: #e9e9f2;
+  --muted-foreground: #5d5f78;
+
+  --success: #12805c;
+  --success-foreground: #f1fbf7;
+  --error: #c42b44;
+  --error-foreground: #fff4f6;
+  --warning: #b26a00;
+  --warning-foreground: #fff9ef;
+  --info: #2b6fd6;
+  --info-foreground: #f2f7ff;
+  --info-hover: #225cb4;
+  --info-active: #1b4a92;
+
+  --border: #dcdbea;
+
+  --font-family-base: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-family-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  --font-family-monospace: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-family-cursive: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+
+  --shadow: 0 1px 2px rgba(15, 16, 32, 0.06);
+  --shadow-md: 0 6px 18px -6px rgba(15, 16, 32, 0.14);
+  --shadow-lg: 0 18px 44px -12px rgba(15, 16, 32, 0.22);
+  --shadow-focus: 0 0 0 3px rgba(90, 72, 245, 0.28);
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --animation-duration-fast: 120ms;
+  --animation-duration-normal: 220ms;
+  --animation-duration-slow: 420ms;
+
+  --chart-color-1: #5a48f5;
+  --chart-color-2: #2b8fe8;
+  --chart-color-3: #14b8a6;
+  --chart-color-4: #0f1020;
+  --chart-color-5: #b26a00;
+
+  /* The AI signature: only on things the AI wrote or does. */
+  --ai-1: #5a48f5;
+  --ai-2: #2b8fe8;
+  --ai-3: #14b8a6;
+  --ai-gradient: linear-gradient(115deg, var(--ai-1) 0%, var(--ai-2) 52%, var(--ai-3) 100%);
+  --ai-glow: 0 12px 36px -16px rgba(90, 72, 245, 0.45);
+  --ai-tint: rgba(90, 72, 245, 0.07);
+  --glass: rgba(255, 255, 255, 0.72);
+}
+
+/* Dark: "night console" (default) */
+.dark {
+  --background: #07080f;
+  --foreground: #ecebf7;
+
+  --surface: #0d0f1c;
+  --surface-foreground: #ecebf7;
+  --sidebar: #0d0f1c;
+  --sidebar-foreground: #ecebf7;
+  --card: #0f1120;
+  --card-foreground: #ecebf7;
+  --popup: #13152a;
+  --popup-foreground: #ecebf7;
+
+  --primary: #9d8dff;
+  --primary-foreground: #0b0a1c;
+  --secondary: #191b30;
+  --secondary-foreground: #ecebf7;
+  --accent: #9d8dff;
+  --accent-foreground: #0b0a1c;
+  --muted: #151729;
+  --muted-foreground: #8e90ad;
+
+  --success: #3fd29b;
+  --success-foreground: #04150e;
+  --error: #ff6b81;
+  --error-foreground: #1f060b;
+  --warning: #ffb547;
+  --warning-foreground: #1f1303;
+  --info: #6aa8ff;
+  --info-foreground: #06111f;
+  --info-hover: #85b8ff;
+  --info-active: #a0c8ff;
+
+  --border: #22243b;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 22px 54px -14px rgba(0, 0, 0, 0.7);
+  --shadow-focus: 0 0 0 3px rgba(157, 141, 255, 0.35);
+
+  --chart-color-1: #9d8dff;
+  --chart-color-2: #5cc2ff;
+  --chart-color-3: #5ef0c8;
+  --chart-color-4: #ecebf7;
+  --chart-color-5: #ffb547;
+
+  --ai-1: #8f7dff;
+  --ai-2: #4fb6ff;
+  --ai-3: #5ef0c8;
+  --ai-glow: 0 16px 48px -18px rgba(143, 125, 255, 0.55);
+  --ai-tint: rgba(143, 125, 255, 0.08);
+  --glass: rgba(16, 18, 34, 0.72);
+}
+@layer base {
+  /* Safe-area insets that resolve on every platform. iOS and the web populate
+     env(); Capacitor on Android 15+ cannot, so its SystemBars plugin sets these
+     SAME variables as inline styles on <html>, which beat this layered rule.
+     App code pads by var(--safe-area-inset-*) and never touches env() itself.
+     All 0px unless the native shell is in edge-to-edge mode (or the PWA runs
+     under a notch). */
+  :root {
+    --safe-area-inset-top: env(safe-area-inset-top, 0px);
+    --safe-area-inset-right: env(safe-area-inset-right, 0px);
+    --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  }
+
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-family-base);
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  th, td {
+    display: table-cell!important;
+  }
+}
+.rbc-month-view {
+  overflow: visible !important;
+}

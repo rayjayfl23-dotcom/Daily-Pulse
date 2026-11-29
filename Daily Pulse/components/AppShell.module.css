@@ -1,0 +1,113 @@
+.shell {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.content {
+  padding-bottom: calc(68px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.tabBar {
+  position: fixed;
+  z-index: 300;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px max(8px, calc((100% - 560px) / 2)) calc(6px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-top: 1px solid var(--border);
+  transition: background var(--animation-duration-normal) ease, border-color var(--animation-duration-normal) ease;
+}
+
+/* On the full-screen feed the bar is always night, whatever the app's mode. */
+.onFeed {
+  --foreground: #ecebf7;
+  --muted-foreground: rgba(236, 235, 247, 0.6);
+  --background: #000;
+  --ai-tint: rgba(143, 125, 255, 0.12);
+  --ai-1: #8f7dff;
+  background: #000;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 4px;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--animation-duration-fast) ease;
+}
+
+.iconWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  transition: background var(--animation-duration-normal) ease;
+}
+
+.label {
+  font-family: var(--font-family-monospace);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.active {
+  color: var(--foreground);
+}
+
+.active .iconWrap {
+  background: var(--ai-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ai-1) 40%, transparent);
+}
+
+.active .iconWrap svg {
+  color: var(--ai-1);
+}
+
+/* The Swipe tab is the app's signature: always wears the AI gradient. */
+.swipeTab .iconWrap {
+  width: 50px;
+  height: 32px;
+  border-radius: 11px;
+  background: var(--ai-gradient);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ai-1) 70%, transparent);
+  transition: transform var(--animation-duration-fast) ease;
+}
+
+.swipeTab:active .iconWrap {
+  transform: scale(0.92);
+}
+
+.swipeTab.active .iconWrap {
+  background: var(--ai-gradient);
+}
+
+.swipeTab.active .iconWrap svg,
+.swipeTab .iconWrap svg {
+  color: #fff;
+}
+
+.dot {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background: #ff4d6d;
+  box-shadow: 0 0 0 2px var(--background);
+}

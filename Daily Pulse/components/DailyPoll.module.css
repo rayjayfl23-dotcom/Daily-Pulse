@@ -1,0 +1,163 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.votes {
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.question {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.context {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.source {
+  font-family: var(--font-family-monospace);
+  font-size: 0.66rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.source:hover {
+  color: var(--accent);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.option {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--foreground) 3%, var(--card));
+  color: var(--foreground);
+  font-family: var(--font-family-base);
+  font-size: 0.96rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--animation-duration-fast) ease, transform var(--animation-duration-fast) ease;
+}
+
+.option:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--ai-1) 55%, transparent);
+}
+
+.option:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.result {
+  background: var(--card);
+}
+
+.bar {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--ai-2) 18%, transparent);
+  transition: width 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.leading .bar {
+  background: color-mix(in srgb, var(--ai-1) 30%, transparent);
+}
+
+.mine {
+  border-color: color-mix(in srgb, var(--ai-1) 70%, transparent);
+}
+
+.optionText {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pct {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-family-monospace);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.note,
+.muted {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+.skTitle {
+  height: 24px;
+  width: 80%;
+}
+
+.skOption {
+  height: 48px;
+}

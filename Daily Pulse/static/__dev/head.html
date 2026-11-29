@@ -1,0 +1,15 @@
+<!-- Apply the saved theme before the first paint (dark is the default), so the app never flashes white. -->
+<script>
+  (function () {
+    var dark = true;
+    try {
+      var t = localStorage.getItem("dailypulse.theme");
+      if (t === "light") dark = false;
+      else if (t === "auto") dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (e) {}
+    if (dark) {
+      document.documentElement.classList.add("dark");
+      document.documentElement.style.backgroundColor = "#07080f";
+    }
+  })();
+</script>

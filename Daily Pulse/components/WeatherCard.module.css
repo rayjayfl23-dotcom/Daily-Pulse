@@ -1,0 +1,228 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-family-monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.textButton {
+  color: var(--accent);
+  font-size: 0.8rem;
+  height: 1.75rem;
+  padding: 0 8px;
+}
+
+.cityPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: var(--spacing-2) 0 var(--spacing-1);
+}
+
+.cityForm {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.hint,
+.geoError {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.geoError {
+  margin-top: var(--spacing-2);
+  color: var(--warning);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.option {
+  justify-content: flex-start;
+  font-weight: 400;
+}
+
+.cityActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-2);
+}
+
+.nowRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.nowIcon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.temp {
+  font-family: var(--font-family-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.condition {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.stats {
+  font-family: var(--font-family-monospace);
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.days {
+  list-style: none;
+  margin: 0;
+  padding: var(--spacing-2) 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-1);
+  border-top: 1px solid var(--border);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dayName {
+  font-family: var(--font-family-monospace);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+.dayIcon {
+  color: var(--foreground);
+  opacity: 0.85;
+}
+
+.dayTemps {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.low {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.precip {
+  font-family: var(--font-family-monospace);
+  font-size: 0.62rem;
+  color: var(--info);
+}
+
+/* The credit each weather service requires: Apple's Weather mark and legal link, or Open-Meteo's name. */
+.credit {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-top: calc(-1 * var(--spacing-1));
+}
+
+.creditLogo {
+  height: 12px;
+  width: auto;
+  opacity: 0.85;
+}
+
+.logoDark {
+  display: none;
+}
+
+:global(body.dark) .logoLight {
+  display: none;
+}
+
+:global(body.dark) .logoDark {
+  display: inline-block;
+}
+
+.creditLink {
+  font-family: var(--font-family-monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.creditLink:hover {
+  color: var(--accent);
+}
+
+.inlineError {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-2);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.skNow {
+  height: 44px;
+  width: 60%;
+}
+
+.skDays {
+  height: 58px;
+}

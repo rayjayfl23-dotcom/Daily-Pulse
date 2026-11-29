@@ -1,0 +1,101 @@
+.row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--spacing-4));
+  padding: 4px var(--spacing-4) 2px;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  padding: 2.5px;
+  border-radius: var(--radius-full);
+  background: var(--ai-gradient);
+  transition: transform var(--animation-duration-fast) ease;
+}
+
+/* Unwatched reels: the pulse gradient slowly circles the ring. */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, var(--ai-1), var(--ai-2), var(--ai-3), var(--ai-2), var(--ai-1));
+  animation: spin 3.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seen::before {
+  display: none;
+}
+
+.item:active .ring {
+  transform: scale(0.94);
+}
+
+.seen {
+  background: var(--border);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--ai-1) 28%, transparent), transparent 60%),
+    var(--card);
+  border: 2.5px solid var(--background);
+  color: var(--foreground);
+}
+
+.seen .inner {
+  color: var(--muted-foreground);
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring::before {
+    animation: none;
+  }
+}
